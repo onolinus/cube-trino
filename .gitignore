@@ -1,0 +1,16 @@
+# Secrets
+.env
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Cube
+.cubestore/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

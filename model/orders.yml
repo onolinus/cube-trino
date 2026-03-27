@@ -1,0 +1,50 @@
+cubes:
+  - name: orders
+    sql_table: "{COMPILE_CONTEXT.securityContext.catalog}.silver.fct_orders"
+
+    refresh_key:
+      every: 1 hour
+
+    measures:
+      - name: total_orders
+        type: count
+
+      - name: total_revenue
+        sql: revenue
+        type: sum
+
+      - name: avg_order_value
+        sql: revenue
+        type: avg
+
+    dimensions:
+      - name: order_id
+        sql: order_id
+        type: string
+        primary_key: true
+
+      - name: customer_id
+        sql: customer_id
+        type: string
+
+      - name: order_date
+        sql: order_date
+        type: time
+
+      - name: order_status
+        sql: order_status
+        type: string
+
+      - name: order_priority
+        sql: order_priority
+        type: string
+
+    pre_aggregations:
+      - name: monthly_revenue
+        measures:
+          - total_revenue
+          - total_orders
+        dimensions:
+          - order_status
+        time_dimension: order_date
+        granularity: month

@@ -1,0 +1,19 @@
+version: "3.8"
+
+services:
+  cube:
+    image: cubejs/cube:latest
+    restart: unless-stopped
+    ports:
+      - "4000:4000"    # Playground UI
+      - "15432:15432"  # SQL API (for BI tools)
+    env_file:
+      - .env
+    volumes:
+      - ./model:/cube/conf/model:ro
+    healthcheck:
+      test: ["CMD", "wget", "--spider", "-q", "http://localhost:4000/readyz"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
